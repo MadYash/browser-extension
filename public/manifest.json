@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "IndiaMART Data Export",
+  "version": "1.0.0",
+  "description": "Export seller dashboard data to CSV/Excel",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "downloads",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*.indiamart.com/*",
+    "file:///*"
+  ],
+  "action": {
+    "default_popup": "index.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.indiamart.com/*",
+        "file:///*"
+      ],
+      "js": [
+        "contentScript.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
